@@ -13,7 +13,7 @@ GMIS-mfrtm是面向地下水流动与地球化学反应运移模拟的图形化�
 
 ## 下载与启动
 
-从[Releases页面](https://github.com/GMIS2025/mfrtm/releases)下载`MFRTM.exe`，双击启动。Windows 64位单文件程序内置Python运行环境、图形界面、可视化依赖及应用图标，无需单独安装Python或配置图标文件夹。
+获取`MFRTM.exe`后，双击启动。
 
 启动后即可编辑模型和查看已有结果。数值计算需在WSL中安装PFLOTRAN，多进程计算还需配置MPI。首次计算前，在**数值计算 → 运行设置**中指定程序路径和工作目录。当前版本通过WSL的`root`用户调用计算程序。
 
