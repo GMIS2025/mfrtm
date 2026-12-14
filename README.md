@@ -1,57 +1,35 @@
-**GMIS-mfrtm**
+# MFRTM 使用说明
 
-GMIS-mfrtm is a graphical user interface (GUI) designed for numerical simulations of reactive solute transport in groundwater, developed to support research in groundwater hydrology, hydrochemistry, and environmental geochemistry. This platform integrates a comprehensive simulation workflow with a focus on interactivity, modularity, and advanced visualization, enabling users to easily build and analyze complex groundwater models.
+MFRTM用于地下水流动与地球化学反应运移模拟，集成图形化建模、数值计算与三维结果可视化功能。
 
+## 建模思路
 
-**Features**
+软件以网格和区域构建模型空间，通过材料属性、水流与溶质条件及化学反应描述地下水系统。建模过程中，将材料和各类条件关联至相应区域，形成完整的空间赋值与计算配置。
 
-**Interactive Workflow:** GMIS-mfrtm allows users to seamlessly go from model setup to simulation output through a four-stage workflow: parameter configuration → input generation → parallel computation → 3D post-processing.
+**基本顺序：网格与区域 → 属性与条件设置 → 区域关联 → 反应与计算配置 → 运行与结果查看。**
 
-**Intuitive GUI:** Built on Python-Qt with PyVista/VTK for 3D visualization, GMIS-mfrtm features a user-friendly interface that supports dynamic interaction with model grids, permeability, reaction kinetics, and boundary conditions.
+## 建模与计算流程
 
-**Multi-Physics Integration:** The platform supports coupling of flow, solute transport, chemical reactions, providing a unified view of multi-field behavior.
+双击`MFRTM.exe`启动软件，按以下步骤完成模型建立、计算及结果查看：
 
-**Customizable Models:** Users can define models layer-by-layer, from grid design to material properties, boundary conditions, and chemical reactions. All settings are stored in a unified data model for traceability.
+1. **建立空间模型**：在“模型构建”中设置模拟类型、空间离散和模型区域，确定模拟范围、网格及边界、井等作用位置。
+2. **设置物理属性**：在“模型构建”中设置介质和流体属性，例如孔隙度、渗透率；按所选模型配置特征曲线。
+3. **定义水流与溶质条件**：在“水流与运移条件设置”中建立水流条件、溶质条件及组分浓度，例如边界水头、井的抽注速率和注入液组成。
+4. **完成区域关联**：打开“区域关联设置”，将材料及初始、边界、源汇条件绑定到相应区域。**这是让参数真正作用到模型空间的关键步骤。**
+5. **设置反应与计算参数**：在“反应参数设置”中引用数据库、配置反应和动力学；在“模型构建”中设置时间离散，在“数值计算”中设置求解算法、输出项和观测点。
+6. **保存并计算**：点击“保存”生成工程JSON；在“数值计算→运行设置”中指定PFLOTRAN路径和工作目录，选择“由项目生成输入”，再点击“运行”。
+7. **查看结果**：点击工具栏“加载”打开H5，选择时刻和变量，调整色标、视角及Z显示倍率。
 
-**Parallel Computing:** GMIS-mfrtm provides fast, parallel computation for large-scale models. The platform supports seamless integration with WSL-MPI for cross-platform simulation execution.
+建模时，单击左侧对象可查看已关联区域及参数摘要，双击可编辑。继续已有工程时，点击“导入”打开已保存的JSON。
 
-**Advanced 3D Visualization:** GMIS-mfrtm uses PyVista and VTK for advanced 3D visualization, allowing users to visualize concentration fields, flow patterns, contour surfaces, and time-series data interactively.
+## 路径设置
 
-**Cross-Platform Support:** GMIS-mfrtm is compatible with Windows, macOS, and Linux, ensuring flexibility across various environments.
+| 路径 | 设置方法 |
+| --- | --- |
+| 工程目录 | 以模型JSON所在文件夹为基准，数据库等依赖建议放在其中的`dependencies`目录；移动工程时整体复制。 |
+| 计算输出目录 | 在“运行设置→工作目录”中指定，例如`runs/run_01`；相对路径以工程目录为基准，生成的输入和计算结果存放于此。 |
+| PFLOTRAN路径 | 填写WSL内的程序绝对路径，例如`/root/pflotran/src/pflotran/pflotran`，也可点击“检测 WSL”。 |
 
+## 运行环境
 
-**Installation**
-
-Clone this repository:
-
-git clone https://github.com/your-username/gmis-mfrtm.git
-cd gmis-mfrtm
-
-
-**Usage**
-
-**Model Setup:** Use the graphical interface to define grid configurations, material properties, chemical reactions, boundary conditions, and other model parameters.
-
-**Run Simulation:** Generate the necessary input files and launch simulations .
-
-**Visualize Results:**View the output in 3D, with real-time concentration and flow field visualization.
-
-
-**Documentation**
-
-Detailed user instructions and technical documentation are available in the software's User Manual, which includes:
-
-Software framework and architecture
-
-Step-by-step usage guide
-
-Example configurations
-
-Advanced simulation techniques
-
-
-**Contributing**
-
-We welcome contributions to improve GMIS-mfrtm! To contribute, please fork the repository, make your changes, and submit a pull request.
-
-This README provides an overview of the software’s purpose, features, installation, and usage, highlighting its strengths in simulation, interactivity, and visualization.
+软件采用Windows 64位单文件形式发布，内置图形界面与可视化运行依赖。启动后即可进行模型编辑和已有结果查看；数值计算通过WSL中的PFLOTRAN执行，首次使用时在“运行设置”中配置计算程序路径，多进程计算还需配置MPI。模型配置、反应数据库及计算结果作为独立工程资料保存，可按工程目录统一管理。
